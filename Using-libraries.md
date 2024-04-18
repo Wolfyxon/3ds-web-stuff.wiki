@@ -34,7 +34,7 @@ To create your own library, create a script in the `scripts/lib` directory. Put 
 ```js
 libName("myCoolLibrary");
 ```
-If your library requires other libraries, use `depend()`
+If your library requires other libraries, use `depend()` (it won't import them, but will show an error telling the user that those dependencies are not loaded)
 ```js
 libName("myCoolLibrary");
 depend("gameBase");
