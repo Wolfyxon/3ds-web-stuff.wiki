@@ -28,3 +28,17 @@ const rad = deg2rad(deg); // deg2rad() is a gameBase function that converts degr
 console.log(deg + " degrees is " + rad + " radians");
 
 ```
+
+# Creating your own libraries
+To create your own library, create a script in the `scripts/lib` directory. Put this code on top containing the library's name:
+```js
+libName("myCoolLibrary");
+```
+If your library requires other libraries, use `depend()`
+```js
+libName("myCoolLibrary");
+depend("gameBase");
+depend("net");
+```
+
+Then you can put functions and variables in your library and they will be accessible from scripts using it.
