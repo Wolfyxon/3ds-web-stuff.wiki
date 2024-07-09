@@ -11,6 +11,7 @@ First import the library script **before your script**
 Then add
 ```js
 depend("libraryName");
+const myCoolLib = {};
 ```
 On the top of your script to ensure the library is loaded (and throw an error otherwise).
 
@@ -33,12 +34,29 @@ console.log(deg + " degrees is " + rad + " radians");
 To create your own library, create a script in the `scripts/lib` directory. Put this code on top containing the library's name:
 ```js
 libName("myCoolLibrary");
+const myCoolLib = {}
 ```
+The constant is the place to store the functions and variables of your library.   
 If your library requires other libraries, use `depend()` (it won't import them, but will show an error telling the user that those dependencies are not loaded)
 ```js
 libName("myCoolLibrary");
 depend("gameBase");
 depend("net");
+
+const myCoolLib = {}
 ```
 
 Then you can put functions and variables in your library and they will be accessible from scripts using it.
+```js
+libName("myCoolLibrary");
+const myCoolLib = {}
+
+/**
+* Adds two numbers
+* @param {number} a First number
+* @param {number} b Second number
+*/
+myCoolLib.sum = function(a, b) {
+    return a + b;
+}
+```
